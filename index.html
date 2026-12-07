@@ -46,14 +46,26 @@
 
     /* ===== Reproductor sobre el video de Alerta de seguridad (Canva) ===== */
     .boletin-wrapper{container-type:inline-size}
-    .vid-al{box-sizing:border-box;position:absolute;left:8.890%;top:82.350%;width:47.046%;height:6.262%;z-index:20;border:.27cqw solid #f6cb30;border-radius:6.85%/10.26%;overflow:hidden;background:#000;cursor:pointer}
-    .vid-al video,.vid-al .pst{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.vid-al video{opacity:0}.vid-al.on video{opacity:1}.vid-al.on .pst{display:none}
-    .vid-al .play{z-index:2;position:absolute;inset:0;margin:auto;width:9cqw;height:9cqw;border:0;border-radius:50%;background:#f6cb30;color:#0b4a31;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 .6cqw 1.6cqw rgba(0,0,0,.35);transition:transform .2s,opacity .2s}
+    .vid-al{box-sizing:border-box;position:absolute;left:8.890%;top:82.350%;width:47.046%;height:6.262%;z-index:20;border:.27cqw solid #f6cb30;border-radius:6.85%/10.26%;overflow:hidden;background:#000;cursor:pointer;font-family:Poppins,Montserrat,sans-serif}
+    .vid-al canvas,.vid-al .pst{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+    .vid-al video{position:absolute;width:2px;height:2px;left:0;top:0;opacity:0;pointer-events:none}
+    .vid-al.on .pst{display:none}
+    .vid-al .play{z-index:3;position:absolute;inset:0;margin:auto;width:9cqw;height:9cqw;border:0;border-radius:50%;background:#f6cb30;color:#0b4a31;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 .6cqw 1.6cqw rgba(0,0,0,.35);transition:transform .2s,opacity .2s}
     .vid-al .play svg{width:42%;height:42%;display:block}
     .vid-al:hover .play{transform:scale(1.08)}
     .vid-al .play::after{content:"";position:absolute;inset:-1.1cqw;border-radius:50%;border:.35cqw solid rgba(246,203,48,.55);animation:vpulse 1.8s ease-out infinite}
     @keyframes vpulse{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.25);opacity:0}}
-    .vid-al.on .play{opacity:0;pointer-events:none}
+    .vid-al.on.run .play{opacity:0;pointer-events:none}
+    .vid-al .bar{z-index:4;position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:1.2cqw;padding:2.2cqw 1.6cqw 1.3cqw;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;font-size:1.25cqw;font-weight:600;opacity:0;transition:opacity .25s}
+    .vid-al.on .bar{opacity:1}.vid-al.on.run.idle .bar{opacity:0}
+    .vid-al .bar button{flex:none;width:2.6cqw;height:2.6cqw;border:0;background:none;color:#fff;padding:0;cursor:pointer;display:grid;place-items:center}
+    .vid-al .bar button svg{width:100%;height:100%}
+    .vid-al .trk{flex:1;height:.55cqw;background:rgba(255,255,255,.35);border-radius:9px;position:relative;cursor:pointer}
+    .vid-al .trk i{position:absolute;left:0;top:0;bottom:0;background:#f6cb30;border-radius:9px;width:0}
+    .vid-al .trk b{position:absolute;top:50%;width:1.3cqw;height:1.3cqw;margin:-.65cqw 0 0 -.65cqw;border-radius:50%;background:#f6cb30;left:0}
+    .vid-al:fullscreen{border:0;border-radius:0;width:100%;height:100%}.vid-al:fullscreen canvas{object-fit:contain}
+    .vid-al:fullscreen .bar{font-size:16px;gap:14px;padding:30px 24px 18px}.vid-al:fullscreen .bar button{width:34px;height:34px}.vid-al:fullscreen .trk{height:7px}.vid-al:fullscreen .trk b{width:16px;height:16px;margin:-8px 0 0 -8px}
+    @media(max-width:640px){.vid-al .bar{font-size:2.6cqw;gap:2cqw}.vid-al .bar button{width:5cqw;height:5cqw}.vid-al .trk{height:1cqw}.vid-al .trk b{width:2.6cqw;height:2.6cqw;margin:-1.3cqw 0 0 -1.3cqw}}
   </style>
 
   <!-- Google Tag Manager -->
@@ -74,20 +86,31 @@
     <iframe src="https://www.canva.com/design/DAHTmQRfdfU/LMQidrcSdsWh7qdl50pVVQ/view?embed"
       allowfullscreen="allowfullscreen" allow="fullscreen"></iframe>
     <div class="vid-al" id="vidAl">
-      <img class="pst" src="img/alerta-seguridad.jpg" alt="Video Alerta de seguridad"><video src="img/alerta-seguridad.mp4" preload="auto" muted playsinline></video>
+      <img class="pst" src="img/alerta-seguridad.jpg" alt="Video Alerta de seguridad">
+      <canvas width="1080" height="720"></canvas>
+      <video src="img/alerta-seguridad.mp4" preload="auto" muted playsinline></video>
       <button class="play" aria-label="Reproducir video"><svg viewBox="0 0 24 24"><path d="M8 5L20 12L8 19z" fill="currentColor"/></svg></button>
+      <div class="bar"><button class="pp" aria-label="Reproducir o pausar"></button><span class="tm">0:00 / 0:40</span><div class="trk"><i></i><b></b></div><button class="fs" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
     </div>
-    <script>(function(){const b=document.getElementById('vidAl'),v=b.querySelector('video');
-    function go(){v.controls=true;b.classList.add('on');v.play();}
+    <script>(function(){const b=document.getElementById('vidAl'),v=b.querySelector('video'),c=b.querySelector('canvas'),x=c.getContext('2d'),pp=b.querySelector('.pp'),tm=b.querySelector('.tm'),tr=b.querySelector('.trk'),fi=tr.querySelector('i'),kn=tr.querySelector('b');
+    const IP='<svg viewBox="0 0 24 24"><path d="M8 5L20 12L8 19z" fill="currentColor"/></svg>',IS='<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg>';
+    const f=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+    function draw(){if(v.readyState>=2){if(c.width!==v.videoWidth&&v.videoWidth){c.width=v.videoWidth;c.height=v.videoHeight}x.drawImage(v,0,0,c.width,c.height)}const d=v.duration||40,p=v.currentTime/d*100;fi.style.width=p+'%';kn.style.left=p+'%';tm.textContent=f(v.currentTime)+' / '+f(d);pp.innerHTML=v.paused?IP:IS}
+    (function loop(){draw();requestAnimationFrame(loop)})();
+    v.addEventListener('seeked',draw);v.addEventListener('loadeddata',draw);
+    function go(){b.classList.add('on');v.play()}
+    function tog(){v.paused?go():v.pause()}
     b.querySelector('.play').onclick=e=>{e.stopPropagation();go()};
-    v.addEventListener('click',()=>{if(!b.classList.contains('on'))go()});
-    v.addEventListener('pause',()=>{if(!v.seeking&&!document.fullscreenElement&&v.currentTime>0)b.classList.remove('on')});
-    v.addEventListener('play',()=>b.classList.add('on'));
-    b.querySelector('.pst').onclick=go;
+    c.onclick=b.querySelector('.pst').onclick=e=>{e.stopPropagation();tog()};
+    pp.onclick=e=>{e.stopPropagation();tog()};
+    v.addEventListener('play',()=>b.classList.add('run'));v.addEventListener('pause',()=>b.classList.remove('run'));v.addEventListener('ended',()=>b.classList.remove('run'));
+    function sk(e){const r=tr.getBoundingClientRect(),cx=(e.touches?e.touches[0].clientX:e.clientX);v.currentTime=Math.max(0,Math.min(1,(cx-r.left)/r.width))*(v.duration||40);draw()}
+    let drag=false;tr.addEventListener('pointerdown',e=>{e.stopPropagation();drag=true;tr.setPointerCapture(e.pointerId);sk(e)});tr.addEventListener('pointermove',e=>{if(drag)sk(e)});tr.addEventListener('pointerup',()=>drag=false);tr.onclick=e=>e.stopPropagation();
+    b.querySelector('.fs').onclick=e=>{e.stopPropagation();if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else if(b.requestFullscreen){b.requestFullscreen()}else if(b.webkitRequestFullscreen){b.webkitRequestFullscreen()}else if(v.webkitEnterFullscreen){v.style.cssText='';v.webkitEnterFullscreen()}};
+    let to;b.addEventListener('pointermove',()=>{b.classList.remove('idle');clearTimeout(to);to=setTimeout(()=>b.classList.add('idle'),2200)});
     function rp(){b.style.opacity='.99';requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.opacity=''}))}
     document.querySelector('.boletin-wrapper iframe').addEventListener('load',()=>{rp();setTimeout(rp,1500);setTimeout(rp,4000)});
-    if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)rp()})).observe(b);
-    addEventListener('load',rp);})();</script>
+    if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)rp()})).observe(b);addEventListener('load',rp);})();</script>
   </div>
 
 <!-- ===== Sección Balance del año ===== -->
