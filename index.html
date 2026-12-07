@@ -98,7 +98,10 @@
     function draw(){if(v.readyState>=2){if(c.width!==v.videoWidth&&v.videoWidth){c.width=v.videoWidth;c.height=v.videoHeight}x.drawImage(v,0,0,c.width,c.height)}const d=v.duration||40,p=v.currentTime/d*100;fi.style.width=p+'%';kn.style.left=p+'%';tm.textContent=f(v.currentTime)+' / '+f(d);if(pp.dataset.s!==String(v.paused)){pp.dataset.s=String(v.paused);pp.innerHTML=v.paused?IP:IS}}
     (function loop(){draw();requestAnimationFrame(loop)})();
     v.addEventListener('seeked',()=>{draw();if(!v.paused){v.pause();v.play()}});v.addEventListener('loadeddata',draw);
-    function go(){b.classList.add('on');v.play()}
+    const M=matchMedia('(pointer:coarse)').matches;if(M){v.src='img/alerta-seguridad-movil.mp4';v.preload='metadata'}
+    function fsOut(){v.controls=false;v.pause()}
+    v.addEventListener('webkitendfullscreen',fsOut);document.addEventListener('fullscreenchange',()=>{if(M&&!document.fullscreenElement)fsOut()});
+    function go(){b.classList.add('on');if(M){v.controls=true;v.play();if(v.webkitEnterFullscreen){v.webkitEnterFullscreen()}else if(v.requestFullscreen){v.requestFullscreen().catch(()=>{})}return}v.play()}
     function tog(){v.paused?go():v.pause()}
     b.querySelector('.play').onclick=e=>{e.stopPropagation();go()};
     c.onclick=b.querySelector('.pst').onclick=e=>{e.stopPropagation();tog()};
