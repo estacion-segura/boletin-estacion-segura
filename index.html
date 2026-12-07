@@ -43,6 +43,17 @@
       height: calc(100% + 200px); /* sobra espacio arriba y abajo: la barra de Canva (lupa y ...) queda fuera de la vista */
       border: none;
     }
+
+    /* ===== Reproductor sobre el video de Alerta de seguridad (Canva) ===== */
+    .boletin-wrapper{container-type:inline-size}
+    .vid-al{position:absolute;left:8.890%;top:82.350%;width:47.046%;height:6.262%;z-index:5;border:.27cqw solid #f6cb30;border-radius:6.85%/10.26%;overflow:hidden;background:#000;cursor:pointer}
+    .vid-al video{width:100%;height:100%;object-fit:cover;display:block}
+    .vid-al .play{position:absolute;inset:0;margin:auto;width:9cqw;height:9cqw;border:0;border-radius:50%;background:#f6cb30;color:#0b4a31;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 .6cqw 1.6cqw rgba(0,0,0,.35);transition:transform .2s,opacity .2s}
+    .vid-al .play svg{width:42%;height:42%;margin-left:8%}
+    .vid-al:hover .play{transform:scale(1.08)}
+    .vid-al .play::after{content:"";position:absolute;inset:-1.1cqw;border-radius:50%;border:.35cqw solid rgba(246,203,48,.55);animation:vpulse 1.8s ease-out infinite}
+    @keyframes vpulse{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.25);opacity:0}}
+    .vid-al.on .play{opacity:0;pointer-events:none}
   </style>
 
   <!-- Google Tag Manager -->
@@ -62,6 +73,16 @@
   <div class="boletin-wrapper">
     <iframe src="https://www.canva.com/design/DAHTmQRfdfU/LMQidrcSdsWh7qdl50pVVQ/view?embed"
       allowfullscreen="allowfullscreen" allow="fullscreen"></iframe>
+    <div class="vid-al" id="vidAl">
+      <video src="img/alerta-seguridad.mp4" poster="img/alerta-seguridad.jpg" preload="none" muted playsinline></video>
+      <button class="play" aria-label="Reproducir video"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></button>
+    </div>
+    <script>(function(){const b=document.getElementById('vidAl'),v=b.querySelector('video');
+    function go(){v.controls=true;b.classList.add('on');v.play();}
+    b.querySelector('.play').onclick=e=>{e.stopPropagation();go()};
+    v.addEventListener('click',()=>{if(!b.classList.contains('on'))go()});
+    v.addEventListener('pause',()=>{if(!v.seeking&&!document.fullscreenElement&&v.currentTime>0)b.classList.remove('on')});
+    v.addEventListener('play',()=>b.classList.add('on'));})();</script>
   </div>
 
 <!-- ===== Sección Balance del año ===== -->
