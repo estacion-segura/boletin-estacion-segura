@@ -88,7 +88,7 @@
     <div class="vid-al" id="vidAl">
       <img class="pst" src="img/alerta-seguridad.jpg" alt="Video Alerta de seguridad">
       <canvas width="1080" height="720"></canvas>
-      <video src="img/alerta-seguridad.mp4" preload="auto" muted playsinline></video>
+      <video src="img/alerta-seguridad.mp4?v=5" preload="auto" muted playsinline></video>
       <button class="play" aria-label="Reproducir video"><svg viewBox="0 0 24 24"><path d="M8 5L20 12L8 19z" fill="currentColor"/></svg></button>
       <div class="bar"><button class="pp" aria-label="Reproducir o pausar"></button><span class="tm">0:00 / 0:40</span><div class="trk"><i></i><b></b></div><button class="fs" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
     </div>
@@ -98,7 +98,7 @@
     function draw(){if(v.readyState>=2){if(c.width!==v.videoWidth&&v.videoWidth){c.width=v.videoWidth;c.height=v.videoHeight}x.drawImage(v,0,0,c.width,c.height)}const d=v.duration||40,p=v.currentTime/d*100;fi.style.width=p+'%';kn.style.left=p+'%';tm.textContent=f(v.currentTime)+' / '+f(d);if(pp.dataset.s!==String(v.paused)){pp.dataset.s=String(v.paused);pp.innerHTML=v.paused?IP:IS}}
     (function loop(){draw();requestAnimationFrame(loop)})();
     v.addEventListener('seeked',()=>{draw();if(!v.paused){v.pause();v.play()}});v.addEventListener('loadeddata',draw);
-    const M=matchMedia('(pointer:coarse)').matches;if(M){v.src='img/alerta-seguridad-movil.mp4';v.preload='metadata'}
+    const M=matchMedia('(pointer:coarse)').matches;const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(M){v.preload='metadata';v.src=(IOS&&v.canPlayType('application/vnd.apple.mpegurl'))?'img/alerta-hls/index.m3u8?v=5':'img/alerta-seguridad-movil.mp4?v=5'}
     function fsOut(){v.controls=false;v.pause()}
     v.addEventListener('webkitendfullscreen',fsOut);document.addEventListener('fullscreenchange',()=>{if(M&&!document.fullscreenElement)fsOut()});
     function go(){b.classList.add('on');if(M){v.controls=true;v.play();if(v.webkitEnterFullscreen){v.webkitEnterFullscreen()}else if(v.requestFullscreen){v.requestFullscreen().catch(()=>{})}return}v.play()}
